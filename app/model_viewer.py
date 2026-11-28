@@ -110,15 +110,24 @@ def _point(value):
             and all(isinstance(x, (int, float)) and not isinstance(x, bool) and math.isfinite(x) for x in value))
 
 
-def geometry_payload(inventory, system='All systems', query=''):
-    objects = inventory.get('objects', [])
-    filtered = [o for o in objects if (system == 'All systems' or o.get('system') == system)
+MODEL_PAGE_SIZE = 2000
+
+
+def _matching_objects(inventory, system, query):
+    return [o for o in inventory.get('objects', []) if (system == 'All systems' or o.get('system') == system)
                 and query.casefold() in str(o.get('source_id', '') + ' ' + str(o.get('name', ''))).casefold()]
+
+
+def _geometry_for_objects(filtered):
     axes = [dict(id=o['source_id'], start=o['start_xyz_m'], end=o['end_xyz_m'], system=o.get('system', ''))
             for o in filtered if _point(o.get('start_xyz_m')) and _point(o.get('end_xyz_m'))]
-    if len(axes) > 2000:
+    if len(axes) > MODEL_PAGE_SIZE:
         raise ValueError('This view contains over 2,000 axes. Filter by system or object before viewing.')
     return dict(mode='model', objects=axes, missing_geometry=len(filtered)-len(axes)), filtered
+
+
+def geometry_payload(inventory, system='All systems', query=''):
+    return _geometry_for_objects(_matching_objects(inventory, system, query))
 
 
 def render_model_viewer(inventory, key):
@@ -137,14 +146,24 @@ def render_model_viewer(inventory, key):
     col1, col2 = st.columns(2)
     system = col1.selectbox('Visible system', systems, key=key + '_system')
     query = col2.text_input('Find model object', key=key + '_search', placeholder='Name or source ID')
-    try:
-        payload, filtered = geometry_payload(inventory, system, query)
-    except ValueError as error:
-        st.warning(str(error)); return
-    st.caption(f"{len(payload['objects'])} visible axes · {payload['missing_geometry']} objects without usable axis geometry")
-    if not filtered:
-        st.info('No source objects match this filter.'); return
-    ids = [o['source_id'] for o in filtered]
+    matches = _matching_objects(inventory, system, query)
+    if not matches:
+        st.info('No source objects match this filter.')
+        return
+    pages = math.ceil(len(matches) / MODEL_PAGE_SIZE)
+    page = 1
+    if pages > 1:
+        page_key = key + '_object_page'
+        if st.session_state.get(page_key, 1) > pages:
+            st.session_state[page_key] = 1
+        page = st.number_input('Model object page', min_value=1, max_value=pages, value=1,
+                               step=1, key=page_key)
+        st.caption(f'Page {page} of {pages} · {len(matches):,} matching objects in source order')
+    start = (page - 1) * MODEL_PAGE_SIZE
+    payload, filtered = _geometry_for_objects(matches[start:start + MODEL_PAGE_SIZE])
+    st.caption(f"{len(payload['objects'])} visible axes · {payload['missing_geometry']} objects on this page without usable axis geometry")
+    by_id = {o['source_id']: o for o in filtered}
+    ids = list(by_id)
     selected_key = key + '_selected'
     if st.session_state.get(selected_key) not in ids:
         st.session_state[selected_key] = ids[0]
@@ -157,8 +176,8 @@ def render_model_viewer(inventory, key):
 
     _component()(data=payload, key=key + '_canvas', on_event_change=pick_object)
     selected = st.selectbox('Selected model object', ids, key=selected_key,
-        format_func=lambda identity: next((o.get('name') or identity) + ' · ' + identity for o in filtered if o['source_id'] == identity))
-    obj = next(o for o in filtered if o['source_id'] == selected)
+        format_func=lambda identity: (by_id[identity].get('name') or identity) + ' · ' + identity)
+    obj = by_id[selected]
     with st.container(border=True):
         st.markdown('**' + str(obj.get('name') or obj['source_id']) + '**')
         st.caption(f"{obj.get('source_class', obj.get('kind', 'Object'))} · {obj.get('system') or 'System unmapped'} · {obj['source_id']}")
