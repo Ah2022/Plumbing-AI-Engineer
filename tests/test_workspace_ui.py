@@ -64,3 +64,26 @@ def test_graphical_editor_adds_and_connects_nodes_without_json(fresh_app):
     model = at.session_state['network_draft_' + scope]
     assert any(p['id'] == 'P2-new' and p['to_node'] == 'J2' for p in model['pipes'])
     assert at.session_state['conn'].execute('SELECT COUNT(*) FROM calculations').fetchone()[0] == 0
+
+
+def test_model_viewer_pages_and_searches_full_inventory():
+    from streamlit.testing.v1 import AppTest
+
+    def viewer():
+        from app.model_viewer import render_model_viewer
+
+        objects = [dict(source_id=f'P-{i}', start_xyz_m=[0, 0, i], end_xyz_m=[1, 0, i])
+                   for i in range(2001)]
+        objects.append(dict(source_id='F-no-axis'))
+        render_model_viewer({'objects': objects}, 'large')
+
+    at = AppTest.from_function(viewer).run(timeout=30)
+    assert not at.exception
+    assert len(at.selectbox(key='large_selected').options) == 2000
+    at.number_input(key='large_object_page').set_value(2).run(timeout=30)
+    assert not at.exception
+    assert at.selectbox(key='large_selected').value == 'P-2000'
+    assert any('1 visible axes · 1 objects' in c.value for c in at.caption)
+    at.text_input(key='large_search').set_value('P-0').run(timeout=30)
+    assert not at.exception
+    assert at.selectbox(key='large_selected').value == 'P-0'
