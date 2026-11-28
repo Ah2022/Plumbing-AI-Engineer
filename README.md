@@ -96,15 +96,6 @@ Each scoped tool states its source requirements, validation status and unevaluat
 
 The project team reports that a group of experienced technical engineers reviewed the code editions, numerical tables and manufacturer data for the applicable project scope and confirmed licensing for project use. The public checkout excludes private source files. For a project calculation, select the reviewed edition and link its evidence in **Project setup → Code Profiles** and **Team & evidence**. The Riverside demo retains its fictional inputs and recorded review status.
 
-## Current limits
-- **Drainage:** the coupled prototype uses chambers/flooded links and dilute tracers. Annular/slug stack transitions, discrete solids/blockage and complete vent arrangements remain outside scope; failed continuity invalidates acceptance.
-- **Medical gas:** adopted editions/clinical criteria need review. AGSS and liquid inventory are bounded prototypes; gas assays, patient-interface/plant certification and authorized commissioning require actual evidence.
-- **Physical effects:** surge stops at vapour pressure. Linear frame/radiation prototypes exclude elbow ovalization, nonlinear supports, full building flanking paths, fatigue and certified code stress/relief design.
-- **Hot water:** modeled temperatures/age/TMV response do not establish microbial safety or certified scald protection; measured validation and a project water-safety process remain required.
-- **Trust and zones:** signed data needs independently enrolled issuer keys. EPANET 2.2 cannot represent heterogeneous zone PDA curves through its global demand parameters.
-- **Drawings:** IFC requires explicit mapping; missing ports remain unevaluated. DWG needs conversion, PDF needs drawing review, and the model explorer pages extracted objects in groups of up to 2,000. Importer size limits still apply.
-- **Revit:** live property reads and rollback probes do not establish a completed native extraction/write-back/re-extraction test.
-- **Deployment:** trusted local use; public multi-user project access control is not implemented.
 
 ## Detailed guides
 
