@@ -12,6 +12,14 @@ Eight new **experimental research methods** start the coupled drainage, 3D frame
 
 [Open the local app](http://localhost:8504/) · [Quick start](#quick-start) · [Capabilities](#capabilities) · [Detailed guides](#detailed-guides)
 
+## Riverside Clinical Pavilion demo
+
+Can a 30 m supply head serve a ward 25 m above the inlet? In this fictional seven-level hospital, the ward needs 12 m of residual head. With 5.68 m of pipe and fitting losses, direct supply falls **12.68 m short**. Follow the same network through a break-tank and pump trial at 45 m discharge head, then trace the result into the project review.
+
+<a href="https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4"><img src="docs/riverside/Thumbnail-Direct-Supply-Fails.png" width="360" alt="Watch the Riverside demo. The direct supply falls 12.68 m short at the upper ward."></a>
+
+[Open the step-by-step walkthrough](docs/riverside/README.md) · [Watch or download the video](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4) · [Download the runnable demo](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Demo.zip)
+
 ## How it works
 
 ![Workflow from project basis to reviewed evidence, with plumbing, network and BIM capabilities](docs/images/engine-workflow.svg)

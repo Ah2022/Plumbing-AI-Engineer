@@ -3,7 +3,7 @@
 import os
 import sys
 ENGINE_REPO_PATH = os.environ.get('PLUMBING_ENGINE_REPO_PATH') or os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..', '..', '..'))
-ENGINE_DB_PATH = os.environ.get('PLUMBING_ENGINE_DB_PATH') or os.path.join(ENGINE_REPO_PATH, 'database', 'plumbing_engine.db')
+ENGINE_DB_PATH = os.environ.get('PLUMBING_ENGINE_DB_PATH') or os.path.join(os.environ['LOCALAPPDATA'], 'Plumbing-AI-Engineer', 'plumbing_engine.db')
 if ENGINE_REPO_PATH not in sys.path:
     sys.path.insert(0, ENGINE_REPO_PATH)
 SYSTEM_NAME_MAP = {}  # Explicit project-approved custom names, e.g. {'Project CW': 'cold_water'}.
