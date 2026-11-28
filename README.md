@@ -1,49 +1,41 @@
 # Plumbing AI Engineer
 
-**Plumbing calculations, hydraulic network analysis and BIM design review in one traceable workflow.**
+Plumbing AI Engineer helps a plumbing designer or BIM reviewer answer questions like **“Will the highest fixture have enough pressure?”** Enter the pipe sizes, elevations, flows and design requirements, or map them from a model. The engine calculates the result, identifies the limiting pipe path and saves the inputs and findings for the checker.
 
-A Python/SQLite engine with a Streamlit interface for plumbing engineers and BIM reviewers. Review project data, run supported calculations, and retain the sources, findings and revision history.
+The engine runs locally in a browser. You can start with a fixture list or a small pipe network. For BIM coordination, you can also inspect imported IFC or Revit data, review connections and compare model revisions.
 
-**Project workspace:** six grouped workspaces, a readiness dashboard, guided next actions, assigned issues and revision-bound review routing. Explore extracted model centrelines in 3D/plan/elevation and edit network schematics visually. See the [workspace guide and limits](docs/PROJECT_WORKSPACE.md).
-
-**Status: engineering review build.** Regression tests and EPANET comparisons are available. Independent engineering acceptance and a completed native Revit round trip remain pending. A technical **PASS** does not establish code compliance or approval.
-
-Eight new **experimental research methods** start the coupled drainage, 3D frame/acoustic, tank draw/TMV, AGSS, liquid-source, commissioning-evidence and pressure-zone work. Signed-source verification is also available. See the [research workflow and validation boundaries](docs/COUPLED_RESEARCH.md).
-
-[Open the local app](http://localhost:8504/) · [Quick start](#quick-start) · [Capabilities](#capabilities) · [Detailed guides](#detailed-guides)
+[Explore the illustrated demo](#riverside-clinical-pavilion-demo) · [Install the engine](#quick-start) · [Browse all capabilities](#capabilities)
 
 ## Riverside Clinical Pavilion demo
 
-Can a 30 m supply head serve a ward 25 m above the inlet? In this fictional seven-level hospital, the ward needs 12 m of residual head. With 5.68 m of pipe and fitting losses, direct supply falls **12.68 m short**. Follow the same network through a break-tank and pump trial at 45 m discharge head, then trace the result into the project review.
+**Can direct supply reach the upper ward?** In this fictional hospital, the upper ward sits 25 m above the inlet and needs 12 m of pressure head at its fixtures. The direct supply provides 30 m. Elevation alone leaves only 5 m, even before the water loses pressure through pipes and fittings. A larger pipe alone cannot solve this case.
 
-<a href="https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4"><img src="docs/riverside/Thumbnail-Direct-Supply-Fails.png" width="360" alt="Watch the Riverside demo. The direct supply falls 12.68 m short at the upper ward."></a>
+[![Watch the Riverside demo showing why direct supply fails at the upper ward](docs/riverside/Thumbnail-Direct-Supply-Fails.png)](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4)
 
-[Open the step-by-step walkthrough](docs/riverside/README.md) · [Full visual walkthrough (ZIP)](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Visual-Walkthrough.zip) · [Watch or download the video](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4) · [Download the runnable demo](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Demo.zip)
+**Read the two runs side by side.** Both use the same pipes and demands. The second run draws from a break tank with a pump supplying 45 m of discharge head. This replaces the 30 m direct-supply assumption.
+
+| At the upper ward | Direct supply | Break tank and pump |
+| --- | ---: | ---: |
+| Head at the source | 30 m | 45 m |
+| Elevation rise + pipe and fitting losses | 25 + 5.68 m | 25 + 5.68 m |
+| Head remaining at the ward | −0.68 m | 14.32 m |
+| Margin against the required 12 m | **12.68 m short** | **2.32 m spare** |
+
+| Original network result | Pumped network result |
+| --- | --- |
+| [![Original Riverside run showing the upper ward as the limiting terminal](docs/riverside/network-water.png)](docs/riverside/network-water.png) | [![Pumped Riverside run showing a positive pressure margin at the same terminal](docs/riverside/network-water-pumped.png)](docs/riverside/network-water-pumped.png) |
+
+In **Models & networks → Network Review**, look for **minimum pressure margin**. A negative margin means the design falls short at the specified flow. The pumped trial meets this pressure check. The project stays open for source verification and engineering review.
+
+- **Follow in your browser.** The [illustrated walkthrough](docs/riverside/README.md) follows the project from fixture demand and pipe sizing through drainage, equipment checks and issue review.
+- **Try it yourself on Windows.** After [installing the engine](#quick-start), extract the [runnable demo](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Demo.zip), run `Open-Demo.cmd` and select **Riverside Clinical Pavilion**. In Network Review, compare `inputs/water.json` with `inputs/water-pumped.json`.
+- **Take the guided tour offline.** Extract the [visual walkthrough](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Visual-Walkthrough.zip) and open `START-HERE.html` for screenshots and a chaptered recording.
 
 ## How it works
 
 ![Workflow from project basis to reviewed evidence, with plumbing, network and BIM capabilities](docs/images/engine-workflow.svg)
 
-The engine separates **source facts**, **engineering inputs**, **results** and **approval status**. Results retain references and unresolved checks. Recalculate after input, source or design-basis changes.
-
-## Capabilities
-
-| Area | Available tools |
-| --- | --- |
-| **Water and fixtures** | Fixture schedules, demand calculations, supported pipe sizing, velocity and fixture minimum-size checks. |
-| **Hot water and equipment** | Demand, heaters, shared-pipe recirculation and controls; experimental stratified storage, fixture draws/TMV behavior; pump/system curves and manufacturer CSV import. |
-| **Drainage and stormwater** | IPC 2024 fixture-load register; DFU/slope/vent checks; Manning and SWMM liquid networks; air/trap checks; experimental conservative liquid/air/dilute-solids coupling. |
-| **Pressure networks** | Tree hydraulics; EPANET 2.2 loops, pumps, tanks, valves, pressure-dependent demand, extended-period simulation and scenarios. |
-| **Medical gas and vacuum** | Clinical demand, isothermal tree pressure, plant N+1/reserve; separate HTM / Saudi SBC-NFPA / ISO bases; experimental AGSS interfaces, liquid-source inventory and commissioning/quality-evidence audits. |
-| **Physical effects and safety equipment** | Elastic water hammer, airborne acoustics, stress/expansion and relief checks; experimental 3D frame flexibility and structure-borne path response. |
-| **Source and pressure-service review** | Detached source signatures with independently enrolled trust keys; model-matched zone pressure, control-boundary and PDA delivery audits. |
-| **Models and drawings** | IFC/Revit mapping, physical-port diagnostics, snapshots and revision comparison; DXF, DWG conversion intake and PDF review. |
-| **Project coordination** | Readiness/model-health dashboard; team/evidence registers; issue ownership, due dates and audit history; staged Designer → Checker → BIM coordinator → Approver routing. |
-| **Visual navigation** | Local centreline explorer with object selection and plan/elevation views; schematic node arrangement, connection and property editing. |
-| **Sheets and evidence** | Interactive workbook forms, saved calculations, QA/QC, evidence packets, revision history and guarded Revit result handoffs. |
-| **Public software benchmarks** | Pinned repository/source register, screened SWMM and IFC inputs, local-only EPANET mapping comparison, retained failed checks and non-approval safeguards. |
-
-Each scoped tool states its source requirements, validation status and unevaluated checks. See the [extended methods and medical-gas guide](docs/ADVANCED_PLUMBING.md) and [original method guide](docs/PLUMBING_ENGINEERING_MODULES.md). Calculation examples are fictional; public benchmark sources retain their separate provenance and software-only status.
+A result keeps its inputs, references and open checks together. If the design changes, rerun the calculation so the checker can review the new revision. See the [workspace guide](docs/PROJECT_WORKSPACE.md) for the six workspaces.
 
 ## Use the engine
 
@@ -80,6 +72,25 @@ python -m streamlit run app/streamlit_app.py --server.port 8504
 Open [localhost:8504](http://localhost:8504/) on the computer running the app. It initializes a database on first use. Replace bundled synthetic examples with reviewed project data.
 
 See [setup and data requirements](docs/SETUP.md) for parsers, private workbooks, calculation libraries, EPANET and database isolation. Private sources are excluded from public Git. No verified public deployment URL is provided.
+
+## Capabilities
+
+| Area | Available tools |
+| --- | --- |
+| **Water and fixtures** | Fixture schedules, demand calculations, supported pipe sizing, velocity and fixture minimum-size checks. |
+| **Hot water and equipment** | Demand, heaters, shared-pipe recirculation and controls; experimental stratified storage, fixture draws/TMV behavior; pump/system curves and manufacturer CSV import. |
+| **Drainage and stormwater** | IPC 2024 fixture-load register; DFU/slope/vent checks; Manning and SWMM liquid networks; air/trap checks; experimental conservative liquid/air/dilute-solids coupling. |
+| **Pressure networks** | Tree hydraulics; EPANET 2.2 loops, pumps, tanks, valves, pressure-dependent demand, extended-period simulation and scenarios. |
+| **Medical gas and vacuum** | Clinical demand, isothermal tree pressure, plant N+1/reserve; separate HTM / Saudi SBC-NFPA / ISO bases; experimental AGSS interfaces, liquid-source inventory and commissioning/quality-evidence audits. |
+| **Physical effects and safety equipment** | Elastic water hammer, airborne acoustics, stress/expansion and relief checks; experimental 3D frame flexibility and structure-borne path response. |
+| **Source and pressure-service review** | Detached source signatures with independently enrolled trust keys; model-matched zone pressure, control-boundary and PDA delivery audits. |
+| **Models and drawings** | IFC/Revit mapping, physical-port diagnostics, snapshots and revision comparison; DXF, DWG conversion intake and PDF review. |
+| **Project coordination** | Readiness/model-health dashboard; team/evidence registers; issue ownership, due dates and audit history; staged Designer → Checker → BIM coordinator → Approver routing. |
+| **Visual navigation** | Local centreline explorer with object selection and plan/elevation views; schematic node arrangement, connection and property editing. |
+| **Sheets and evidence** | Interactive workbook forms, saved calculations, QA/QC, evidence packets, revision history and guarded Revit result handoffs. |
+| **Public software benchmarks** | Pinned repository/source register, screened SWMM and IFC inputs, local-only EPANET mapping comparison, retained failed checks and non-approval safeguards. |
+
+Each scoped tool states its source requirements, validation status and unevaluated checks. See the [extended methods and medical-gas guide](docs/ADVANCED_PLUMBING.md) and [original method guide](docs/PLUMBING_ENGINEERING_MODULES.md). Calculation examples are fictional; public benchmark sources retain their separate provenance and software-only status.
 
 ## Current limits
 
