@@ -18,7 +18,7 @@ Can a 30 m supply head serve a ward 25 m above the inlet? In this fictional seve
 
 <a href="https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4"><img src="docs/riverside/Thumbnail-Direct-Supply-Fails.png" width="360" alt="Watch the Riverside demo. The direct supply falls 12.68 m short at the upper ward."></a>
 
-[Open the step-by-step walkthrough](docs/riverside/README.md) · [Watch or download the video](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4) · [Download the runnable demo](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Demo.zip)
+[Open the step-by-step walkthrough](docs/riverside/README.md) · [Full visual walkthrough (ZIP)](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Visual-Walkthrough.zip) · [Watch or download the video](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4) · [Download the runnable demo](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Demo.zip)
 
 ## How it works
 

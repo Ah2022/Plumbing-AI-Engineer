@@ -1,6 +1,8 @@
 # Riverside Clinical Pavilion
 [Watch the Riverside video](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4) · [Download the runnable project](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Demo.zip)
 
+For the full visual tour, [download the illustrated walkthrough](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Visual-Walkthrough.zip), extract it, and open **START-HERE.html**. It includes 26 sections, screenshots, saved records and a chaptered recording.
+
 The numbered steps below follow the demo from the initial water-supply check to issue review. Input and result filenames refer to the extracted project.
 
 **Design brief.** A fictional seven-level clinical pavilion serves 240 occupants. Two simultaneous demand groups share a plant main. The clinic is at +8 m and the upper ward at +25 m. Determine whether a 30 m supply head serves both groups, revise the design, and take the decision through coordination and review. Values are training assumptions. The IPC 2024 profile is a study basis pending adoption and source review.
