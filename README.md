@@ -4,13 +4,17 @@ Plumbing AI Engineer helps a plumbing designer or BIM reviewer answer questions 
 
 The engine runs locally in a browser. You can start with a fixture list or a small pipe network. For BIM coordination, you can also inspect imported IFC or Revit data, review connections and compare model revisions.
 
-[Explore the illustrated demo](#riverside-clinical-pavilion-demo) · [Install the engine](#quick-start) · [Browse all capabilities](#capabilities)
+[Explore the illustrated demo](#detailed-demo-walkthrough-for-the-engine) · [Install the engine](#quick-start) · [Browse all capabilities](#capabilities)
 
-## Riverside Clinical Pavilion demo
+## Detailed demo walkthrough for the engine
+
+[Start here — open the illustrated HTML tour](https://raw.githack.com/Ah2022/Plumbing-AI-Engineer/main/docs/riverside/START-HERE.html)
+
+Follow the fictional Riverside Clinical Pavilion from fixture demand and pressure checks through drainage, equipment selection, BIM coordination and review. The tour includes screen captures, saved calculation records and a chaptered video.
 
 **Can direct supply reach the upper ward?** In this fictional hospital, the upper ward sits 25 m above the inlet and needs 12 m of pressure head at its fixtures. The direct supply provides 30 m. Elevation alone leaves only 5 m, even before the water loses pressure through pipes and fittings. A larger pipe alone cannot solve this case.
 
-[![Watch the Riverside demo showing why direct supply fails at the upper ward](docs/riverside/Thumbnail-Direct-Supply-Fails.png)](https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4)
+<a href="https://github.com/Ah2022/Plumbing-AI-Engineer/raw/refs/heads/main/docs/riverside/Riverside-Plumbing-Engine-Promo.mp4"><img src="docs/riverside/Thumbnail-BIM-Managers.png" width="340" alt="Watch the Plumbing Engine demo. A clash-free model can still leave the upper ward 12.68 m short of its pressure requirement."></a>
 
 **Read the two runs side by side.** Both use the same pipes and demands. The second run draws from a break tank with a pump supplying 45 m of discharge head. This replaces the 30 m direct-supply assumption.
 
@@ -37,7 +41,9 @@ In **Models & networks → Network Review**, look for **minimum pressure margin*
 
 A result keeps its inputs, references and open checks together. If the design changes, rerun the calculation so the checker can review the new revision. See the [workspace guide](docs/PROJECT_WORKSPACE.md) for the six workspaces.
 
-## Use the engine
+## How to use the engine
+
+[Open the step-by-step engineering walkthrough (HTML)](https://raw.githack.com/Ah2022/Plumbing-AI-Engineer/main/docs/riverside/Walkthrough.html). Work alongside the Riverside project to reproduce the inputs, compare the two supply options and trace the decision into the review record.
 
 1. **Start at Overview.** Select a project and follow its readiness blockers and next actions.
 2. **Set up the project.** In **Project setup**, confirm code edition/adoption, criteria, team roles and reusable evidence references. IPC 2024 is the first verification target.

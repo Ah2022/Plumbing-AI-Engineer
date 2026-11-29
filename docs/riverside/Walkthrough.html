@@ -1,0 +1,1049 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Riverside Clinical Pavilion · Plumbing Engine</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#12272d;font:17px/1.55 "Segoe UI",sans-serif}main{max-width:1040px;margin:auto;padding:40px 44px 90px;background:#fff}h1{font-family:Georgia,serif;font-size:clamp(32px,5vw,64px);line-height:1.05;color:#123c42;margin:0 0 12px}h2{font-size:23px;font-weight:500;color:#397174;margin:0 0 30px}h3{scroll-margin-top:15px;border-top:2px solid #1d6265;padding-top:22px;margin:46px 0 16px;font-size:26px;line-height:1.2}h4{color:#165256;font-size:20px;margin:30px 0 6px}a{color:#075c75}table{width:100%;border-collapse:collapse;font-size:.89em;overflow-wrap:anywhere}th{background:#134a50;color:white;text-align:left}td,th{padding:8px 10px;vertical-align:top;border-bottom:1px solid #cddad8}tbody tr:nth-child(even){background:#eff5f3}nav{background:#edf5f2;border-left:4px solid #3f827e;padding:15px 22px;margin:24px 0}nav a{display:inline-block;margin:4px 12px 4px 0}li{margin:.45em 0}code{overflow-wrap:anywhere}@media print{body,main{background:white;padding:0;font-size:10pt}h3,h4,tr{break-inside:avoid}h3,h4{break-after:avoid}nav{display:none}}@media(max-width:650px){main{padding:24px 15px}table{display:block;overflow:auto}}
+</style><main><div id="tour-status" role="status"><span id="tour-message">Loading the supporting files. </span><a id="tour-archive" href="https://raw.githubusercontent.com/Ah2022/Plumbing-AI-Engineer/05c8301146a39cfa30e4f65c852c62d7bfe80a06/docs/riverside/Riverside-Visual-Walkthrough.zip">Download the offline tour</a></div><h1 id="riverside-clinical-pavilion">Riverside Clinical Pavilion</h1>
+<h2 id="a-plumbing-design-walkthrough-for-plumbing-engine">A plumbing design walkthrough for Plumbing Engine</h2><nav aria-label="Guide sections"><a href="#establish-who-owns-each-input">1. Establish who owns each input</a><a href="#build-the-fixture-list-before-selecting-a-pipe">2. Build the fixture list before selecting a pipe</a><a href="#identify-the-hydraulic-constraint-in-the-building">3. Identify the hydraulic constraint in the building</a><a href="#make-the-design-change-and-check-the-pump">4. Make the design change and check the pump</a><a href="#size-storage-hot-water-production-and-return">5. Size storage, hot-water production and return</a><a href="#check-sanitary-branches-slopes-and-vent-paths">6. Check sanitary branches, slopes and vent paths</a><a href="#route-roof-runoff-and-check-the-overflow-case">7. Route roof runoff and check the overflow case</a><a href="#exercise-each-engineering-module">8. Exercise each engineering module</a><a href="#carry-a-result-into-models-and-drawings">9. Carry a result into models and drawings</a><a href="#reproduce-the-storage-arithmetic-on-a-calculation-sheet">10. Reproduce the storage arithmetic on a calculation sheet</a><a href="#review-the-evidence-and-issue-a-revision">11. Review the evidence and issue a revision</a><a href="#execution-ledger">Execution ledger</a><a href="#calculation-method-exercises">Calculation method exercises</a><a href="#original-workbook-library">Original workbook library</a></nav>
+<p><strong>Design brief.</strong> A fictional seven-level clinical pavilion serves 240 occupants. Two simultaneous demand groups share a plant main. The clinic is at +8 m and the upper ward at +25 m. Determine whether a 30 m supply head serves both groups, revise the design, and take the decision through coordination and review. Values are training assumptions. The IPC 2024 profile is a study basis pending adoption and source review.</p>
+<p><strong>Open the project.</strong> Extract the entire ZIP. Run <strong>Open-Demo.cmd</strong> and select <strong>Riverside Clinical Pavilion</strong> in the project selector. Use <strong>Project setup → Project</strong> if the dashboard asks you to open a project. The launcher uses the included Riverside.db. For another installation, run Open-Demo.ps1 with the engine directory as its first argument. Open <strong>Walkthrough.html</strong> in a browser alongside the engine. All input and result links are relative to the extracted folder.</p>
+<h3 id="establish-who-owns-each-input">1. Establish who owns each input</h3>
+<p>Open <strong>Project setup → Project</strong>, then <strong>Code Profiles</strong>. Inspect the edition, numeric-table verification state, supported domains, and proposed jurisdiction. In <strong>Design Basis</strong>, inspect the pending entries for source head, upper-ward demand, rainfall, and storage. Change a criterion only in a working copy. A basis revision can invalidate older results. In <strong>Team &amp; evidence</strong>, open the design-envelope reference. Designer, checker, BIM coordinator and approver have distinct roles. The demo names identify training actions.</p>
+<p>Open <strong>Overview → Project dashboard</strong>. Follow a finding to its source. An issue owner can close a coordination task while a calculation or source still requires review. Keep those two statuses visible.</p>
+<p>In <strong>Code Profiles</strong>, expand a domain to inspect individual rule coverage, exceptions and verification benchmarks. A rule review records applicability and evidence. Benchmark recording attaches a software comparison. Project-adoption approval requires an actual reviewer and authority. Leave all three evidence types visible as separate records.</p>
+<h3 id="build-the-fixture-list-before-selecting-a-pipe">2. Build the fixture list before selecting a pipe</h3>
+<p>In <strong>Calculations → Fixtures &amp; Water → Fixture-unit demand</strong>, select four public flushometer water closets and six public faucet lavatories. Compare the displayed options against <a data-tour-file="project/inputs/clinic-fixtures.json">the clinic schedule</a>. Run the cold-water total. The installed dataset returns <strong>17 cold-water fixture units</strong>. On <strong>Pipe sizing from demand</strong>, use that total with the flushometer curve. On <strong>Velocity check</strong>, enter 3.5 L/s and a 58 mm actual bore. Compare the computed velocity against the cited limit and record the material or missing criterion.</p>
+<p>The clinic fixture list is a branch takeoff. Flow for the two-group riser is a separately stipulated coincident envelope. A WSFU is a loading index. Adding the value 17 to a flow in L/s would double count part of the hospital and mix units.</p>
+<p>The clinic branch calculation returns <strong>38.14 mm required internal diameter</strong> under the loaded flush-valve demand curve. Select the next product bore that meets that value, then rerun losses. The main's separate velocity check returns <strong>1.325 m/s</strong>.</p>
+<h3 id="identify-the-hydraulic-constraint-in-the-building">3. Identify the hydraulic constraint in the building</h3>
+<p>In <strong>Models &amp; networks → Network Review</strong>, choose <strong>Domestic water → Mapped network JSON</strong> and load <a data-tour-file="project/inputs/water.json">the original network</a>. Inspect the same topology in <strong>Editable tables</strong> and <strong>Graphical editor</strong>. S supplies J through P0. P1 serves clinic group A and P2 serves upper-ward group B. The catalogue carries separate nominal and internal diameters. The analysis accumulates flows upstream, calculates pipe friction and fitting losses, then subtracts elevation and losses from source head at each terminal.</p>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th style="text-align: right;">Duty</th>
+<th style="text-align: right;">Length</th>
+<th style="text-align: right;">Nominal / bore</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P0 · S to J</td>
+<td style="text-align: right;">3.5 L/s</td>
+<td style="text-align: right;">35 m</td>
+<td style="text-align: right;">63 / 58 mm</td>
+<td>Carries both groups</td>
+</tr>
+<tr>
+<td>P1 · J to A</td>
+<td style="text-align: right;">2.0 L/s</td>
+<td style="text-align: right;">45 m</td>
+<td style="text-align: right;">50 / 46 mm</td>
+<td>Clinic needs 10 m residual</td>
+</tr>
+<tr>
+<td>P2 · J to B</td>
+<td style="text-align: right;">1.5 L/s</td>
+<td style="text-align: right;">60 m</td>
+<td style="text-align: right;">40 / 36 mm</td>
+<td>Upper ward needs 12 m residual</td>
+</tr>
+</tbody>
+</table>
+<p>Run the selected sizes. Read <strong>governing terminal</strong>, <strong>governing path</strong>, and <strong>minimum pressure margin</strong>. At B, 30 − 25 − 5.677 − 12 = <strong>−12.677 m</strong>. Even a loss-free pipe leaves only 5 m at that elevation. A diameter change alone cannot meet 12 m residual. Compare <a data-tour-file="project/results/water-small-main.json">a smaller-main trial</a> and <a data-tour-file="project/results/water-auto-size.json">the automatic sizing trial</a> to see how changing bore affects velocity and losses.</p>
+<p>Open the <a data-tour-file="project/inputs/RCP-riser.pdf">riser schematic</a> to trace the two pressure paths and their elevations.</p>
+<h3 id="make-the-design-change-and-check-the-pump">4. Make the design change and check the pump</h3>
+<p>Load <a data-tour-file="project/inputs/water-pumped.json">the pumped network</a>. The proposed break tank sets the suction datum. The source now supplies <strong>45 m discharge head</strong>. The same governing terminal has <strong>14.323 m residual</strong>, or <strong>+2.323 m margin</strong>. Compare <a data-tour-file="project/results/water.json">original</a> and <a data-tour-file="project/results/water-pumped.json">pumped</a> reports. The 45 m trial describes a pump drawing from a break tank. Adding 45 m to the original 30 m supply would describe a different system.</p>
+<p>In <strong>Calculations → Pumps</strong>, reproduce PMP-MIN and PMP-D from the calculation register. Sum 25 m lift, 5.677 m combined friction and fitting loss, and 12 m terminal requirement. This gives <strong>42.677 m minimum</strong>. The trial includes 2.323 m spare head. At 3.5 L/s, 45 m and 75% efficiency, calculated input power is <strong>2.06 kW</strong>. For this exercise the combined path loss goes in one loss field. The other loss fields are zero to avoid double counting. In <strong>Engineering Modules</strong>, run <strong>Pump curves and system curves</strong>, followed by <strong>Manufacturer equipment selection</strong>. The first intersects two curves. The second checks candidate ratings, fluid and NPSH margin at the duty point. The pump curves are synthetic.</p>
+<p>In <strong>Network Review → General pressure network</strong>, use the loop, PDA and EPS input files. The loop tests parallel routes. Pressure-dependent analysis tests delivered demand at low pressure. Extended-period simulation tests time-dependent operation. Compare scenarios and check the tree comparison report. EPANET requires a configured native library. General-network input uses node demand and source total head; tree input specifies head available at the source elevation. <a href="https://www.epa.gov/water-research/epanet">EPA method reference</a></p>
+<h3 id="size-storage-hot-water-production-and-return">5. Size storage, hot-water production and return</h3>
+<p>In <strong>Tanks</strong>, enter 0.875 L/s average demand, four hours, and 10% allowance. Check <strong>0.875 × 4 × 3.6 × 1.10 = 13.86 m³</strong>. Using 3.5 L/s peak fixture demand for four continuous hours would describe a different load case.</p>
+<p>In <strong>Hot Water → Demand &amp; storage</strong>, enter eight showers and sixteen private basins. The function sums fixture hot-water draw, applies the demand factor, and passes the result to the storage factor. Check the GPH and litre units in the register. <strong>Heater capacity</strong> tests an independent instantaneous recovery case, 2 kg/s heated from 15 to 60 °C. The result is <strong>376.74 kW</strong>. <strong>Temperature checks</strong> runs separate discharge, return and storage comparisons. The demonstration temperatures of 43, 51 and 60 °C are inputs to the respective screens. The project needs reviewed clinical criteria for all three locations.</p>
+<p>Run the recirculation modules in the specialist register below. A no-draw return loop replaces heat lost along pipes. A draw event changes temperatures over time. A passing heat balance alone cannot establish performance at a patient outlet.</p>
+<p>The 51 °C return failed against the loaded 51.1 °C threshold. The 55 °C sensitivity passed that screen. Check insulation, circulation and terminal mixing separately before adopting the revised target. <a data-tour-file="project/results/return-options.json">Return-temperature comparison</a></p>
+<p>The eight-shower and sixteen-basin case returns <strong>158 US gal/h</strong> design hot-water demand and <strong>358.9 L</strong> storage. It is a fixture-demand storage scenario. The 376.74 kW heater figure comes from the separately stipulated recovery duty.</p>
+<h3 id="check-sanitary-branches-slopes-and-vent-paths">6. Check sanitary branches, slopes and vent paths</h3>
+<p>In <strong>Drainage &amp; Vent</strong>, compare a fixture-list DFU takeoff with the manual branch load option. This design uses independent group loads of <strong>20 and 28 DFU</strong>. In <strong>Network Review → Drainage and vents</strong>, load <a data-tour-file="project/inputs/drainage.json">the drainage model</a>. Follow F1 and F2 to D and the outlet O. The shared D0 segment carries <strong>48 DFU</strong>. A 1 m fall over 20 m horizontal run gives <strong>5%</strong>. Use horizontal branch, stack and branch-interval contexts only for the corresponding geometry. Inspect each row in <a data-tour-file="project/results/drainage.json">the drainage result</a> for required size, grade and coverage.</p>
+<p>In <strong>Min slope check</strong>, compare 100 mm at 5% to the loaded dataset. In <strong>Vent sizing (simple)</strong>, check whether the active profile supports a DFU-only lookup. In <strong>Vent sizing (IPC Table 906.1)</strong>, try 4 in stack, 48 FU and 80 ft developed length. Stack diameter and developed vent length change which table rows apply. Compare the trap-arm length check with the vent arrangement and trap-pressure modules. The uploaded drainage tree contains no modelled vents. These separate exercises leave a vent-layout coordination item for the drawing checker.</p>
+<p>On this run D0 required 100 mm. The IPC multidimensional vent exercise returned 2.5 inches. The standalone 100 mm minimum-slope lookup and 50 mm trap-arm lookup lacked matching source data. The network slope check used the explicit 1% project criterion in its JSON. Its passing slope result applies only to that criterion.</p>
+<h3 id="route-roof-runoff-and-check-the-overflow-case">7. Route roof runoff and check the overflow case</h3>
+<p>In <strong>Stormwater</strong>, work through the four panels in order. The station lookup demonstration uses separate Riyadh data for a 10-year, 15-minute event. The pavilion instead uses a stipulated <strong>75 mm/h</strong> over <strong>1,200 m²</strong>, with runoff coefficient <strong>0.90</strong>. The Rational Method gives <strong>0.90 × 75 × 1,200 ÷ 3,600 = 22.5 L/s</strong>. In leader sizing, map catchment area to each leader. In pipe sizing, select vertical or horizontal and specify the latter's slope. See the register for table availability under IPC. Check <strong>Storm storage</strong> for a supplied event hydrograph and <strong>Backwater and overflow</strong> for a separately defined tailwater case. A single peak flow cannot define a detention volume.</p>
+<p>A second roof exercise divides the catchment between one, two or four equal outlets. Four outlets each receive 300 m² and 5.625 L/s. The loaded IPC lookup still could not select a leader. Keep the leader schedule open. For detention, a separate 15-minute triangular hydrograph peaks at 22.5 L/s and contains 10.125 m³ of runoff. The level-pool model reaches 0.705 m against a stipulated 1.0 m limit. It still contains 6.585 m³ at the end of the event. Continue routing for a drawdown-time study. <a data-tour-file="project/results/roof-layout-options.json">Outlet trials</a> · <a data-tour-file="project/inputs/storm-roof-event.json">Event input</a> · <a data-tour-file="project/results/storm-roof-event.json">Routing results</a></p>
+<h3 id="exercise-each-engineering-module">8. Exercise each engineering module</h3>
+<p>Go to <strong>Calculations → Engineering Modules</strong>, select the named function, and load its matching JSON from <strong>inputs/modules</strong>. Check source records, edit a named field, calculate, and inspect the checks, values, units, scope exclusions, and evidence status. Save a new exercise ID when comparing variants. The pump curve and equipment cases use the revised pavilion duty. The other specialist packages use the repository's synthetic local subsystem cases. Their loads and geometries are independent of the building riser. Each is appropriate for studying its function, with separate reconciliation required before combining results in one design.</p>
+<h4 id="pressure-zone-and-demand-service-engineering-review">Pressure-zone and demand-service engineering review</h4>
+<p>Check the highest and lowest service points separately before deciding whether a pressure-reducing zone is needed. The supplied snapshot is an exercise.</p>
+<p><strong>Method.</strong> Hash-matched hydraulic report audit for zone pressure envelopes, boundary controls, delivered demand and PDA-profile representability.</p>
+<p><strong>Enter or inspect</strong> Normalized network, converged time-stamped EPANET report and source/min-max scenarios / Explicit zone memberships, boundaries, calibrated PDA curves and service criteria.</p>
+<p><strong>Observed</strong> PASS. reviewed snapshots = 1, minimum service fraction = 1, maximum pressure m = 40. <a data-tour-file="project/inputs/modules/pressure_zones.json">Input</a> · <a data-tour-file="project/results/modules/pressure_zones.json">Full checks and exclusions</a></p>
+<h4 id="pump-curves-and-system-curves">Pump curves and system curves</h4>
+<p>Accept a candidate operating point only where its curve intersects the system demand inside the supplied curve range.</p>
+<p><strong>Method.</strong> Unique operating intersection of a tabular decreasing pump curve and Hstatic + R Q²; no extrapolation.</p>
+<p><strong>Enter or inspect</strong> Manufacturer H-Q points / Reviewed single-circuit static head and quadratic resistance, m/(L/s)².</p>
+<p><strong>Observed</strong> PASS. operating flow lps = 3.5, operating head m = 45, head balance residual m = 1.4211e-14. <a data-tour-file="project/inputs/modules/pump_system.json">Input</a> · <a data-tour-file="project/results/modules/pump_system.json">Full checks and exclusions</a></p>
+<h4 id="shared-pipe-hot-water-recirculation">Shared-pipe hot-water recirculation</h4>
+<p>Check shared-trunk effects and the governing return circuit before assigning balancing head.</p>
+<p><strong>Method.</strong> No-draw finite-volume thermal networks, mixed junctions, shared-pipe flow/losses, balancing, schedules and thermostatic hysteresis.</p>
+<p><strong>Enter or inspect</strong> Closed directed circuits, selected balanced flows, bores/factors/UA and ambient conditions / Heater boundary, initial water temperatures, control sensor/thresholds and reviewed temperature criteria.</p>
+<p><strong>Observed</strong> PASS. total circulation flow lps = 0.1, governing loop head m = 0.12915, final return temperature c = 60. <a data-tour-file="project/inputs/modules/recirculation_network.json">Input</a> · <a data-tour-file="project/results/modules/recirculation_network.json">Full checks and exclusions</a></p>
+<h4 id="hot-water-recirculation">Hot-water recirculation</h4>
+<p>Use loop heat loss and permitted temperature drop to determine the return flow and balancing requirement.</p>
+<p><strong>Method.</strong> Steady no-draw parallel-loop heat balance, required circulation flow, return temperature, loop loss and balancing head.</p>
+<p><strong>Enter or inspect</strong> Loop lengths and reviewed W/m losses / Water density/cp at design temperature / Bores, Darcy factors, fitting K and temperature criterion.</p>
+<p><strong>Observed</strong> PASS. total heat loss w = 1500, required total flow lps = 0.075, selected total flow lps = 0.15. <a data-tour-file="project/inputs/modules/recirculation.json">Input</a> · <a data-tour-file="project/results/modules/recirculation.json">Full checks and exclusions</a></p>
+<h4 id="stratified-storage-fixture-draws-and-tmv-protection">Stratified storage, fixture draws and TMV protection</h4>
+<p>Read the coldest delivered temperature during a draw sequence before changing heater recovery or storage.</p>
+<p><strong>Method.</strong> Conservative tank/line thermal advection, inversion mixing, heater control, TMV response/cold-loss closure, water age and exposure indicators.</p>
+<p><strong>Enter or inspect</strong> Tank layers, heater/UA/conduction, cold supply, real fixture draw events and hot-line inventory / Measured TMV response/shutoff data and applicable storage/delivery/scald/hygiene criteria.</p>
+<p><strong>Observed</strong> PASS. final tank top c = 60, final tank bottom c = 59.8, minimum storage c = 59.8. <a data-tour-file="project/inputs/modules/hot_water_draw.json">Input</a> · <a data-tour-file="project/results/modules/hot_water_draw.json">Full checks and exclusions</a></p>
+<h4 id="fixture-level-minimum-size-checks">Fixture-level minimum-size checks</h4>
+<p>Check nominal connection, flow and residual pressure at the same fixture. A sufficient bore cannot compensate for an undersupplied outlet.</p>
+<p><strong>Method.</strong> Selected nominal designation, supplied design flow and available pressure compared with explicit fixture criteria.</p>
+<p><strong>Enter or inspect</strong> Adopted code/manufacturer fixture minimums and designation mapping / Selected nominal size and actual bore / Simultaneous hydraulic flow and residual pressure.</p>
+<p><strong>Observed</strong> PASS. fixtures checked = 1. <a data-tour-file="project/inputs/modules/fixture_minimum.json">Input</a> · <a data-tour-file="project/results/modules/fixture_minimum.json">Full checks and exclusions</a></p>
+<h4 id="dynamic-wave-drainage-network">Dynamic-wave drainage network</h4>
+<p>Inspect water levels, surcharge, flooding and continuity over the event before accepting gravity capacity.</p>
+<p><strong>Method.</strong> EPA SWMM liquid network routing with hydrographs, circular pipes, backwater, reverse flow, surcharge and flooding.</p>
+<p><strong>Enter or inspect</strong> Independent discharge hydrographs, bores, inverts, junction depths/storage, roughness and free/fixed tailwater / Optional swmm-toolkit backend and reviewed initial/boundary conditions.</p>
+<p><strong>Observed</strong> UNAVAILABLE. SWMM could not complete. ModuleNotFoundError: No module named 'swmm'. <a data-tour-file="project/inputs/modules/dynamic_drainage.json">Input</a> · <a data-tour-file="project/results/modules/dynamic_drainage.json">Full checks and exclusions</a></p>
+<h4 id="gravity-drainage-flow">Gravity drainage flow</h4>
+<p>Compare normal depth and velocity at the supplied design flow with the permitted fill and transport criteria.</p>
+<p><strong>Method.</strong> Manning normal depth/capacity and velocity for a uniform circular free-surface pipe, fill ratio no greater than0.9.</p>
+<p><strong>Enter or inspect</strong> Actual bore, slope and Manning n / Independent design L/s, maximum fill and reviewed minimum-velocity criterion.</p>
+<p><strong>Observed</strong> PASS. capacity at fill limit lps = 5.049, normal depth m = 0.05, fill ratio = 0.5. <a data-tour-file="project/inputs/modules/gravity_flow.json">Input</a> · <a data-tour-file="project/results/modules/gravity_flow.json">Full checks and exclusions</a></p>
+<h4 id="coupled-drainage-liquid-air-and-dilute-solids">Coupled drainage: liquid, air and dilute solids</h4>
+<p>Check sensitivity of air pressure to displaced water volume. Treat the result as an experimental local model.</p>
+<p><strong>Method.</strong> Reduced-order conservative liquid storage/momentum, compressible air, open vents/AAVs, trap feedback and empirical solids exchange.</p>
+<p><strong>Enter or inspect</strong> Submerged liquid-link/chamber geometry, gas state and initial liquid/solids inventory / Measured vent resistance, deposition/resuspension rates, trap geometry and independent event hydrographs.</p>
+<p><strong>Observed</strong> PASS. simulated duration s = 1, maximum air gauge magnitude pa = 200.4, maximum suspended kg m3 = 1.002. <a data-tour-file="project/inputs/modules/coupled_drainage.json">Input</a> · <a data-tour-file="project/results/modules/coupled_drainage.json">Full checks and exclusions</a></p>
+<h4 id="drainage-air-network-and-trap-response">Drainage air network and trap response</h4>
+<p>Inspect positive and negative air-pressure peaks at branches under the supplied transient boundary conditions.</p>
+<p><strong>Method.</strong> Lumped small-signal air compliance, linear vent resistance, one-way AAV admission and forced equal-leg trap oscillation.</p>
+<p><strong>Enter or inspect</strong> Independently supplied air-displacement hydrographs, volumes, vent resistance and atmospheric conditions / Trap effective length/damping/seal, pressure limits and initial conditions.</p>
+<p><strong>Observed</strong> PASS. maximum gauge pa = 100, minimum gauge pa = 0, maximum trap displacement mm = 5.0986. <a data-tour-file="project/inputs/modules/drainage_air.json">Input</a> · <a data-tour-file="project/results/modules/drainage_air.json">Full checks and exclusions</a></p>
+<h4 id="trap-seal-and-air-pressure-checks">Trap-seal and air-pressure checks</h4>
+<p>Compare pressure peaks and evaporation exposure with available seal depth to identify vulnerable traps.</p>
+<p><strong>Method.</strong> Constant-rate seal evaporation screen and supplied air-pressure peaks against an explicit allowable budget; hydrostatic equivalence.</p>
+<p><strong>Enter or inspect</strong> Measured/validated positive and negative air-pressure peaks / Trap seal, evaporation exposure and adopted pressure/seal limits.</p>
+<p><strong>Observed</strong> PASS. estimated remaining seal mm = 45, pressure equivalent water head mm = 15.296, pressure limit margin pa = 100. <a data-tour-file="project/inputs/modules/trap_pressure.json">Input</a> · <a data-tour-file="project/results/modules/trap_pressure.json">Full checks and exclusions</a></p>
+<h4 id="wet-circuit-and-aav-venting">Wet, circuit and AAV venting</h4>
+<p>Review fixture grouping, floor, relief and arrangement eligibility before carrying a vent size to the drawing.</p>
+<p><strong>Method.</strong> Supplied arrangement applicability/count/DFU/nominal and attributed geometry/relief/listing conditions.</p>
+<p><strong>Enter or inspect</strong> Applicable adopted wet/circuit/AAV criteria / Fixture types/floors/DFU and vent sizes / Reviewed geometry, relief and AAV manufacturer listing/capacity/clearance.</p>
+<p><strong>Observed</strong> PASS. total dfu = 6, fixture count = 2. <a data-tour-file="project/inputs/modules/vent_arrangement.json">Input</a> · <a data-tour-file="project/results/modules/vent_arrangement.json">Full checks and exclusions</a></p>
+<h4 id="backwater-and-overflow-checks">Backwater and overflow checks</h4>
+<p>Compare flood rim with downstream hydraulic grade and independently check secondary discharge capacity.</p>
+<p><strong>Method.</strong> Static downstream HGL/flood-rim/protection screen and idealized free weir or fully wetted orifice capacity.</p>
+<p><strong>Enter or inspect</strong> Design HGL, invert/flood-rim and water/tailwater levels / Reviewed protection/device and outlet dimensions/coefficients.</p>
+<p><strong>Observed</strong> PASS. overflow capacity lps = 152.05, HGL to connection margin m = 1, flood rim margin m = 2. <a data-tour-file="project/inputs/modules/backwater_overflow.json">Input</a> · <a data-tour-file="project/results/modules/backwater_overflow.json">Full checks and exclusions</a></p>
+<h4 id="stormwater-routing-and-storage">Stormwater routing and storage</h4>
+<p>Route the entire inflow hydrograph against storage and outlet ratings, then compare peak water level with available freeboard.</p>
+<p><strong>Method.</strong> Single level-pool Modified Puls routing with explicit storage/outflow rating, hydrograph and mass balance.</p>
+<p><strong>Enter or inspect</strong> Independent inflow hydrograph / Monotone level/storage/outflow rating covering the entire event / Initial storage and permitted level.</p>
+<p><strong>Observed</strong> PASS. peak computed level m = 0.17277, final computed storage m3 = 1.7277, routed inflow volume m3 = 2. <a data-tour-file="project/inputs/modules/storm_storage.json">Input</a> · <a data-tour-file="project/results/modules/storm_storage.json">Full checks and exclusions</a></p>
+<h4 id="fire-flow-and-domesticfire-separation">Fire-flow and domestic/fire separation</h4>
+<p>Review shared storage reservations and separation paths against the supplied fire and domestic scenarios.</p>
+<p><strong>Method.</strong> Supplied simultaneous fire hydraulic margins, storage reservations and reviewed directional separation-path screening.</p>
+<p><strong>Enter or inspect</strong> Reviewed fire hydraulic scenario results/criteria / Classified layout and documented separation-device orientation / Usable tank capacity and non-overlapping reserves.</p>
+<p><strong>Observed</strong> PASS. fire flow margin lps = 5, fire pressure margin m = 5, unprotected paths = 0. <a data-tour-file="project/inputs/modules/fire_separation.json">Input</a> · <a data-tour-file="project/results/modules/fire_separation.json">Full checks and exclusions</a></p>
+<h4 id="medical-gas-and-vacuum-networks">Medical gas and vacuum networks</h4>
+<p>Compare delivered flow and pressure with the stipulated clinical outlet case. Gas properties and reference conditions matter.</p>
+<p><strong>Method.</strong> Clinical-position demand, supplied diversity, isothermal low-Mach tree pressure loss, reference-flow plant N+1 and reserve duration.</p>
+<p><strong>Enter or inspect</strong> HTM 02-01 / Saudi SBC-NFPA 99 / ISO 7396-1 basis, adopted editions and precedence / Approved clinical demands, pressure limits, gas properties, real bores/factors and manufacturer plant capacity at explicit reference conditions.</p>
+<p><strong>Observed</strong> PASS. design reference flow lpm = 120, mass flow kg s = 0.0022222, minimum terminal absolute kpa = 499.95. <a data-tour-file="project/inputs/modules/medical_gas.json">Input</a> · <a data-tour-file="project/results/modules/medical_gas.json">Full checks and exclusions</a></p>
+<h4 id="relief-device-catalogue-checks">Relief-device catalogue checks</h4>
+<p>Match service and capacity basis to the protected equipment before comparing set pressure and ratings.</p>
+<p><strong>Method.</strong> Service/listing, set pressure/margin, matching capacity rating basis and temperature filtering of supplied certified data.</p>
+<p><strong>Enter or inspect</strong> Manufacturer/listing source, exact model and rated service/capacity basis / Required relief duty, permitted pressure, set margin and temperature.</p>
+<p><strong>Observed</strong> PASS. eligible models = ['DEMO-TP'], eligible count = 1. <a data-tour-file="project/inputs/modules/relief_selection.json">Input</a> · <a data-tour-file="project/results/modules/relief_selection.json">Full checks and exclusions</a></p>
+<h4 id="manufacturer-equipment-selection">Manufacturer equipment selection</h4>
+<p>Reject a candidate if its fluid, duty, pressure rating or suction margin is incompatible, even if its curve crosses the duty.</p>
+<p><strong>Method.</strong> Pump or tank candidate filtering at supplied duty, fluid, pressure/temperature ratings and supplied NPSH/usable storage.</p>
+<p><strong>Enter or inspect</strong> User-imported manufacturer catalogue with model, revision/page and source records / Published curves/ratings and duty-specific efficiency/NPSHr or usable tank volume.</p>
+<p><strong>Observed</strong> PASS. eligible models = ['DEMO-P1'], eligible count = 1. <a data-tour-file="project/inputs/modules/equipment_selection.json">Input</a> · <a data-tour-file="project/results/modules/equipment_selection.json">Full checks and exclusions</a></p>
+<h4 id="agss-plant-and-terminal-interface-checks">AGSS plant and terminal-interface checks</h4>
+<p>Review available suction and terminal extraction flow for the theatre scavenging subsystem.</p>
+<p><strong>Method.</strong> Service-specific isothermal air-network approximation plus attributed interface flow/suction/listing and exhaust evidence.</p>
+<p><strong>Enter or inspect</strong> Explicit AGSS reference flow, plant conditions and hydraulic model / Manufacturer interface limits/listing, exhaust routing and commissioning measurements.</p>
+<p><strong>Observed</strong> PASS. design reference flow lpm = 60, mass flow kg s = 0.0011111, minimum terminal absolute kpa = 99.057. <a data-tour-file="project/inputs/modules/agss_network.json">Input</a> · <a data-tour-file="project/results/modules/agss_network.json">Full checks and exclusions</a></p>
+<h4 id="liquefied-gas-inventory-and-vaporization">Liquefied-gas inventory and vaporization</h4>
+<p>Convert usable liquid stock to reference gas volume and compare reserve duration with the stipulated withdrawal.</p>
+<p><strong>Method.</strong> Source-bound usable inventory/reference gas, boiloff energy budget, reserve duration and vaporizer N+1 capacity.</p>
+<p><strong>Enter or inspect</strong> Supplier-approved service-specific densities, latent heat, fill/reserve and demand / Condition-rated mass/heat vaporizer capacities and supplier authorization.</p>
+<p><strong>Observed</strong> PASS. usable liquid mass kg = 700, usable reference gas m3 = 350, peak mass demand kg h = 120. <a data-tour-file="project/inputs/modules/liquid_gas_inventory.json">Input</a> · <a data-tour-file="project/results/modules/liquid_gas_inventory.json">Full checks and exclusions</a></p>
+<h4 id="medical-gas-commissioning-evidence-and-quality-tests">Medical-gas commissioning evidence and quality tests</h4>
+<p>Check whether the required test and evidence fields are present before escalating an incomplete commissioning record.</p>
+<p><strong>Method.</strong> Declared test-scope audit of measurements, units/methods/locations, uncertainty, calibration validity, system revision and role signoffs.</p>
+<p><strong>Enter or inspect</strong> Adopted standard/edition, complete project test matrix and laboratory/clinical criteria / Actual identity/cross-connection/leakage/quality/plant/AGSS reports and authorized signoffs.</p>
+<p><strong>Observed</strong> PASS. required test count = 1, reported test count = 1, missing test count = 0. <a data-tour-file="project/inputs/modules/medical_commissioning.json">Input</a> · <a data-tour-file="project/results/modules/medical_commissioning.json">Full checks and exclusions</a></p>
+<h4 id="elastic-network-water-hammer">Elastic network water hammer</h4>
+<p>Inspect the worst simulated pressure over time and compare it with pipe limits and the vapour-pressure boundary.</p>
+<p><strong>Method.</strong> Interpolated liquid method of characteristics with continuity junctions, fixed heads and valve flow-coefficient histories; stops at vapour pressure.</p>
+<p><strong>Enter or inspect</strong> Converged steady heads/flows, wave speed, bore, Darcy factors, elevations and valve coefficient/opening histories / Pressure ratings and atmospheric/vapour pressure.</p>
+<p><strong>Observed</strong> PASS. maximum gauge kpa = 1980.7, minimum absolute kpa = 1080.7, simulated duration s = 0.1. <a data-tour-file="project/inputs/modules/network_transient.json">Input</a> · <a data-tour-file="project/results/modules/network_transient.json">Full checks and exclusions</a></p>
+<h4 id="airborne-acoustic-prediction">Airborne acoustic prediction</h4>
+<p>Combine band sound powers with room and distance effects to assess an adjacent occupied room.</p>
+<p><strong>Method.</strong> Band-by-band incoherent sound-power summation with direct and diffuse room-field transfer, attenuation and supplied A weighting.</p>
+<p><strong>Enter or inspect</strong> Duty-matched measured/manufacturer sound-power spectra / Distance/directivity, room constants, band attenuation, A weighting and receiver limit.</p>
+<p><strong>Observed</strong> PASS. predicted receiver dba = 40, acoustic margin db = 10. <a data-tour-file="project/inputs/modules/acoustic_prediction.json">Input</a> · <a data-tour-file="project/results/modules/acoustic_prediction.json">Full checks and exclusions</a></p>
+<h4 id="straight-pipe-pressure-and-thermal-stress">Straight-pipe pressure and thermal stress</h4>
+<p>Check pressure, restraint and thermal demand under the same load case before selecting an anchor.</p>
+<p><strong>Method.</strong> Elastic thick-cylinder pressure, closed-end axial stress, specified thermal restraint and bending; equivalent stress and anchor reaction.</p>
+<p><strong>Enter or inspect</strong> Actual diameters, pressure/load cases, modulus/expansion at temperature / Reviewed restraint, moments, intensification, allowable stress and anchor reaction.</p>
+<p><strong>Observed</strong> PASS. maximum von mises mpa = 120.13, thermal axial stress mpa = -120, thermal anchor force n = 4.1469e+05. <a data-tour-file="project/inputs/modules/pipe_stress.json">Input</a> · <a data-tour-file="project/results/modules/pipe_stress.json">Full checks and exclusions</a></p>
+<h4 id="noise-risk-and-measured-acoustics">Noise risk and measured acoustics</h4>
+<p>Flag high velocity or a measurement above its matching criterion for acoustic review.</p>
+<p><strong>Method.</strong> Velocity against a reviewed acoustic-risk limit and optional like-for-like measured dB comparison.</p>
+<p><strong>Enter or inspect</strong> Flow/bore and referenced velocity criterion / Matched acoustic measurement/limit weighting and conditions if supplied.</p>
+<p><strong>Observed</strong> PASS. velocity m s = 0.5093, measured noise db = 40. <a data-tour-file="project/inputs/modules/noise_screen.json">Input</a> · <a data-tour-file="project/results/modules/noise_screen.json">Full checks and exclusions</a></p>
+<h4 id="water-hammer-screen">Water hammer screen</h4>
+<p>Compare closure time with wave travel time to screen for a rapid transient before checking pressure rating.</p>
+<p><strong>Method.</strong> Single-line Joukowsky envelope and stated slow linear-velocity closure approximation with pressure/cavitation checks.</p>
+<p><strong>Enter or inspect</strong> Reviewed wave speed, line length, velocity change and closure model/time / Water density, operating/allowable/atmospheric/vapour pressures.</p>
+<p><strong>Observed</strong> PASS. critical closure time s = 0.2, rapid closure surge kpa = 100, screened surge kpa = 100. <a data-tour-file="project/inputs/modules/water_hammer.json">Input</a> · <a data-tour-file="project/results/modules/water_hammer.json">Full checks and exclusions</a></p>
+<h4 id="thermal-expansion-and-vessel-screen">Thermal expansion and vessel screen</h4>
+<p>Check heated-water expansion and pipe elongation separately when reserving vessel space and movement clearance.</p>
+<p><strong>Method.</strong> Density-based water expansion, free pipe elongation and ideal polytropic vessel acceptance using absolute pressures.</p>
+<p><strong>Enter or inspect</strong> Reviewed cold/hot densities, system volume and material expansion coefficient / Temperatures, vessel precharge/cold fill/maximum/atmospheric pressure and gas exponent.</p>
+<p><strong>Observed</strong> PASS. water expansion l = 20.408, free pipe elongation mm = 5, ideal vessel acceptance fraction = 0.32143. <a data-tour-file="project/inputs/modules/thermal_expansion.json">Input</a> · <a data-tour-file="project/results/modules/thermal_expansion.json">Full checks and exclusions</a></p>
+<h4 id="d-pipe-frame-flexibility-prototype">3D pipe-frame flexibility prototype</h4>
+<p>Inspect support reactions, rotations and displacement under the specified frame restraints.</p>
+<p><strong>Method.</strong> Linear six-DOF straight-element pipe frame with axial/bending/torsion, thermal strain, loads, gravity, supports and springs.</p>
+<p><strong>Enter or inspect</strong> 3D coordinates/connectivity, actual sections and material properties at temperature / Loads, restraints/settlements, spring stiffness, temperature changes and reviewed allowables.</p>
+<p><strong>Observed</strong> PASS. maximum translation mm = 0.46007, maximum rotation rad = 0.00034505, maximum screened von mises mpa = 3.4505. <a data-tour-file="project/inputs/modules/piping_flexibility.json">Input</a> · <a data-tour-file="project/results/modules/piping_flexibility.json">Full checks and exclusions</a></p>
+<h4 id="structure-borne-frameacoustic-path-prototype">Structure-borne frame/acoustic path prototype</h4>
+<p>Evaluate the support-to-receiver path when isolation or support changes could affect occupied clinical rooms.</p>
+<p><strong>Method.</strong> Harmonic frame mobility, explicit lumped inertia/Rayleigh damping and supplied radiator coupling to airborne receiver levels.</p>
+<p><strong>Enter or inspect</strong> Measured RMS excitation phasors, support/frame model and complete nodal inertias / Calibrated damping/radiation efficiency, receiver and room/path transfer data.</p>
+<p><strong>Observed</strong> PASS. maximum normal rms velocity m s = 0.00072597, predicted receiver dba = 58.543. <a data-tour-file="project/inputs/modules/structure_borne.json">Input</a> · <a data-tour-file="project/results/modules/structure_borne.json">Full checks and exclusions</a></p>
+<h3 id="carry-a-result-into-models-and-drawings">9. Carry a result into models and drawings</h3>
+<p>In <strong>CAD / IFC Checks</strong>, inspect <strong>inputs/pilot.ifc</strong> and <strong>pilot.dxf</strong> as small coordination specimens. Select a system or object in the viewer, check units and axes, map object roles and explicit endpoints, enter reviewer and source, run connectivity diagnostics and save a snapshot. Reopen the snapshot or compare revisions. Missing connector evidence leaves an open connection question. Intersecting centrelines alone do not establish continuity.</p>
+<p>For <strong>DWG</strong>, supply an actual drawing and its matching reviewed DXF or use a configured ODA converter. For <strong>PDF</strong>, upload a drawing, select the page, record a review note and export its evidence. PDF pages can document shaft positions or valve access. The hydraulic tree still needs reviewed lengths, bores and endpoints. No native DWG was supplied for this project.</p>
+<p>In <strong>Revit Exchange</strong>, preview and import <a data-tour-file="project/inputs/revit-extract.json">the synthetic P0 extract</a>. Inspect the pipe ID, source model key and PLM handoff. The engine linked a friction calculation to P0. The <a data-tour-file="project/results/revit-handoff.json">handoff</a> uses a fictional model identity. For pump/tank attribution, import an actual reviewed equipment extract, select the matching current duty or storage record and supply reviewer plus evidence. Preserve the original result when creating that link.</p>
+<table>
+<thead>
+<tr>
+<th>pyRevit ribbon command</th>
+<th>Action in a disposable model</th>
+<th>Evidence to check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Extract</td>
+<td>Export supported elements from the active document and inspect model identity, units and element IDs.</td>
+<td>Correct host, categories, connector data and pipe counts.</td>
+</tr>
+<tr>
+<td>Review Results</td>
+<td>Select the handoff built for that same model. Preview parameter changes and inspect skipped or stale elements before committing.</td>
+<td>Compare PLM values and transaction receipt.</td>
+</tr>
+<tr>
+<td>Round Trip Test</td>
+<td>Run extraction, analysis and guarded writeback on a disposable copy, then re-extract.</td>
+<td>Compare intended values against independently read values.</td>
+</tr>
+<tr>
+<td>Native Evidence</td>
+<td>Run the controlled detached-copy harness to examine shared-parameter bindings, linked instances, rollback, committed values and stale identities.</td>
+<td>Inspect the suite status and native receipts; missing evidence remains outstanding.</td>
+</tr>
+</tbody>
+</table>
+<p>For this run, the installed environment lacked the IFC, DXF and PDF adapters. The <strong>Revit Exchange</strong> path produced a model-keyed handoff for synthetic pipe 101 with <strong>1.1798 m</strong> of straight-pipe friction loss. Comparing that value with total path loss would omit the branch and fittings.</p>
+<h3 id="reproduce-the-storage-arithmetic-on-a-calculation-sheet">10. Reproduce the storage arithmetic on a calculation sheet</h3>
+<p>In <strong>Calculation Sheets</strong>, open the installed <strong>Flow and duration</strong> example or import <strong>inputs/flow-duration.plmcalc</strong>. Enter <strong>0.875 L/s</strong> and <strong>240 minutes</strong>, then <strong>Calculate and save</strong>. The form gives <strong>12,600 L</strong> before allowance. Multiply by 1.10 to reconcile to 13.86 m³. Inspect the formula trace, export the report, export a single interactive calculation or prepare a library ZIP. Import and convert also accepts supported reference workbooks. Their cached answers can differ from fresh formula evaluations. The included package exercises the form path independently of privately held workbook libraries.</p>
+<h3 id="review-the-evidence-and-issue-a-revision">11. Review the evidence and issue a revision</h3>
+<ol>
+<li>Run <strong>Code Compliance / QA-QC</strong> on the active IPC profile. Read the reason for each outcome. An unimplemented predicate or missing parameter requires review even if the hydraulic design converged.</li>
+<li>Open <strong>QA/QC Dashboard</strong> and trace warnings to the source. In <strong>Issues</strong>, inspect the outstanding source-pressure survey and upper-ward requirement. Assign the issue and record evidence before resolving it.</li>
+<li>Open <strong>Report / Export</strong>. Inspect formulas, source, intermediate units and reviewer status. Replay HW-H. Compare the two saved revisions. The 400 kW heater proposal is a coordination comment on a possible catalogue selection. The original computed 376.74 kW remains available for comparison.</li>
+<li>Build a review packet, verify its checksum and inspect the calculation, compliance and QA CSVs under <strong>results</strong>. A checksum identifies packet content. It does not verify the source data.</li>
+<li>In <strong>Release Readiness</strong>, run the golden projects, remaining-system tests and public benchmarks. The numerical test cases use their own reference inputs. The files preserve which native backends ran and which external inputs were available.</li>
+<li>In <strong>Approval workflow</strong>, inspect the designer, checker and BIM coordination training events. The approver needs a resolved source survey, applicable criteria, reconciled model geometry and independent engineering review. The demo stays open for review.</li>
+</ol>
+<p><strong>Rebuild or repeat.</strong> The package was built with engine commit f9feccf. To regenerate the database, open PowerShell in that engine checkout and run its virtual-environment Python with the extracted rebuild/build_demo.py and a new empty output path. Pass --tables-zip followed by the supplied v0.6.2 archive path if it is outside the engine's parent directory. The builder reads the source tables into the new demo database. Keep the original project file available for comparison.</p>
+<h3 id="execution-ledger">Execution ledger</h3>
+<table>
+<thead>
+<tr>
+<th>Workspace</th>
+<th>Tool</th>
+<th>Page check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Overview</td>
+<td>Project dashboard</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Project setup</td>
+<td>Project</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Project setup</td>
+<td>Code Profiles</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Project setup</td>
+<td>Design Basis</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Project setup</td>
+<td>Team &amp; evidence</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Models &amp; networks</td>
+<td>CAD / IFC Checks</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Models &amp; networks</td>
+<td>Revit Exchange</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Models &amp; networks</td>
+<td>Network Review</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Fixtures &amp; Water</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Drainage &amp; Vent</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Hot Water</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Tanks</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Pumps</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Stormwater</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Engineering Modules</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Calculations</td>
+<td>Calculation Sheets</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Review &amp; approval</td>
+<td>Issues</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Review &amp; approval</td>
+<td>Approval workflow</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Review &amp; approval</td>
+<td>Code Compliance / QA-QC</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Review &amp; approval</td>
+<td>QA/QC Dashboard</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Review &amp; approval</td>
+<td>Release Readiness</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+<tr>
+<td>Reports</td>
+<td>Report / Export</td>
+<td>Route verified in source. Live page check blocked by the local Windows socket restriction.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="project-calculation-register">Project calculation register</h4>
+<table>
+<thead>
+<tr>
+<th>Record</th>
+<th>Observed result</th>
+<th>Status or reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CW-NET</td>
+<td>-12.677 m pressure margin</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>DR-NET</td>
+<td>48 DFU</td>
+<td>WARNING</td>
+</tr>
+<tr>
+<td>CW-BR</td>
+<td>38.14 mm (required internal diameter -- not yet a catalog nominal size)</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>CW-V</td>
+<td>1.3247 m/s</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>DR-B</td>
+<td>100 mm</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>DR-S</td>
+<td>—</td>
+<td>MISSING CODE DATA: Minimum slope for 100mm pipe (code=IPC — no matching band in 6_Min_Slope)</td>
+</tr>
+<tr>
+<td>DR-V</td>
+<td>0.2763 m/s</td>
+<td>WARNING</td>
+</tr>
+<tr>
+<td>VT-S</td>
+<td>—</td>
+<td>MISSING CODE DATA: Vent diameter-vs-DFU-load table (simple 1D form) (code=IPC — no simple DFU-load-to-vent-size table found. IPC only has the multi-dimensional Table 906.1 for vent sizing — use size_vent_pipe_multidim() instead (needs stack size and developed length, not just total DFU).)</td>
+</tr>
+<tr>
+<td>VT-L</td>
+<td>2.5 in</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>VT-A</td>
+<td>—</td>
+<td>MISSING CODE DATA: Complete trap-arm distance table (code=IPC, nominal=50mm)</td>
+</tr>
+<tr>
+<td>HW-D</td>
+<td>158 GPH</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>HW-T</td>
+<td>358.9 L</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>T-scald_protection_patient_areas</td>
+<td>43 C</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>T-legionella_recirc_minimum</td>
+<td>51 C</td>
+<td>FAIL</td>
+</tr>
+<tr>
+<td>T-legionella_storage_minimum</td>
+<td>60 C</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>HW-H</td>
+<td>376.74 kW</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>TK-C</td>
+<td>13.86 m3</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>CW-R1</td>
+<td>2.3227 m pressure margin</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>PMP-MIN</td>
+<td>1.9531 kW</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>PMP-D</td>
+<td>2.0594 kW</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>ST-Q</td>
+<td>22.5 L/s</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>ST-vertical</td>
+<td>—</td>
+<td>MISSING CODE DATA: Storm drain pipe size for 1350.0 L/min (code=IPC:Table 1106 pipe-sizing, orientation=vertical -- or design flow exceeds every tabulated size (needs engineer judgement).)</td>
+</tr>
+<tr>
+<td>ST-horizontal</td>
+<td>—</td>
+<td>MISSING CODE DATA: Storm drain pipe size for 1350.0 L/min (code=IPC:Table 1106 pipe-sizing, orientation=horizontal, slope_mm_per_m=10 (must be one of the table's own slopes: 5/10/20/40) -- or design flow exceeds every tabulated size (needs engineer judgement).)</td>
+</tr>
+<tr>
+<td>ST-L</td>
+<td>—</td>
+<td>MISSING CODE DATA: Leader size for 1200 m2 roof area at 75 mm/hr (code=IPC:Table 1106 leader-sizing -- either the design rate exceeds every tabulated rate column (300 mm/hr max), or the area exceeds every leader size at that rate (needs multiple leaders -- engineer judgement, not an automatic guess).)</td>
+</tr>
+<tr>
+<td>dynamic_drainage</td>
+<td>—</td>
+<td>SWMM could not complete. ModuleNotFoundError: No module named 'swmm'</td>
+</tr>
+<tr>
+<td>TK-SHEET</td>
+<td>—</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>CW-P0</td>
+<td>1.1798 m</td>
+<td>CALCULATED_NOT_APPROVED</td>
+</tr>
+<tr>
+<td>pdf</td>
+<td>—</td>
+<td>PDF parser unavailable. Install requirements-models.txt and restart the app.</td>
+</tr>
+<tr>
+<td>dxf</td>
+<td>—</td>
+<td>DXF parser unavailable. Install requirements-models.txt and restart the app.</td>
+</tr>
+<tr>
+<td>ifc</td>
+<td>—</td>
+<td>IFC parser unavailable. Install requirements-models.txt and restart the app.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="external-solver-and-file-coverage">External solver and file coverage</h4>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Recorded outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>loop</td>
+<td>BACKEND_UNAVAILABLE</td>
+</tr>
+<tr>
+<td>pda</td>
+<td>BACKEND_UNAVAILABLE</td>
+</tr>
+<tr>
+<td>eps</td>
+<td>BACKEND_UNAVAILABLE</td>
+</tr>
+<tr>
+<td>coordproof-ifc-semantic</td>
+<td>RUN_FAILED</td>
+</tr>
+<tr>
+<td>epanet-hanoi-local</td>
+<td>MISSING_INPUT</td>
+</tr>
+<tr>
+<td>gis-to-swmm-source</td>
+<td>SOURCE_REGISTERED_ONLY</td>
+</tr>
+<tr>
+<td>owa-epanet-example-source</td>
+<td>SOURCE_REGISTERED_ONLY</td>
+</tr>
+<tr>
+<td>swmm-epa-linear-links</td>
+<td>RUN_FAILED</td>
+</tr>
+<tr>
+<td>swmmcanada-dwf-fixture</td>
+<td>RUN_FAILED</td>
+</tr>
+<tr>
+<td>swmmcanada-graham-creek</td>
+<td>SOURCE_REGISTERED_ONLY</td>
+</tr>
+<tr>
+<td>Reference methods and five golden projects</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Remaining-system arithmetic benchmarks</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Heater replay</td>
+<td>MATCH</td>
+</tr>
+<tr>
+<td>Review readiness</td>
+<td>REVIEW_REQUIRED</td>
+</tr>
+<tr>
+<td>Calculation Sheets</td>
+<td>One project form executed. The engine's historic inventory lists 48 converted packages and 103 forms. Source library files were unavailable for a fresh full-library run.</td>
+</tr>
+<tr>
+<td>Revit / DWG</td>
+<td>Engine exchange and model-matched handoff executed with synthetic IDs. Four native Revit commands and actual DWG conversion require host files and remain walkthrough exercises.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="calculation-method-exercises">Calculation method exercises</h3>
+<p>These small reference cases exercise individual functions, including alternatives and failure paths. Each row gives the inputs, decision rule and fresh observed output. Values here belong to the reference cases. The project decisions above use the pavilion inputs.</p>
+<table>
+<thead>
+<tr>
+<th>Function</th>
+<th>Reference inputs</th>
+<th>Decision / arithmetic</th>
+<th>Observed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>velocity from flow</td>
+<td>flow_lps=1, internal_diameter_mm=50</td>
+<td>4<em>0.001/(pi</em>0.05^2)</td>
+<td>0.5093 m/s · PASS</td>
+</tr>
+<tr>
+<td>darcy weisbach head loss</td>
+<td>flow_lps=1, internal_diameter_mm=50, length_m=10, friction_factor=0.02</td>
+<td>0.02<em>10/0.05</em>V^2/(2*9.80665)</td>
+<td>0.0529 m · PASS</td>
+</tr>
+<tr>
+<td>hazen williams head loss</td>
+<td>flow_lps=1, internal_diameter_mm=50, length_m=10, c_factor=140</td>
+<td>10.67<em>10</em>0.001<sup>1.852/(140</sup>1.852*0.05^4.8704)</td>
+<td>0.0682 m · PASS</td>
+</tr>
+<tr>
+<td>total dynamic head</td>
+<td>static_head_m=10, friction_loss_m=2, fitting_loss_m=1, equipment_loss_m=3, required_residual_head_m=4</td>
+<td>10+2+1+3+4</td>
+<td>20 m · PASS</td>
+</tr>
+<tr>
+<td>pump power</td>
+<td>flow_lps=5, head_m=20, efficiency=0.8</td>
+<td>1000<em>9.80665</em>0.005*20/0.8/1000</td>
+<td>1.2258 kW · PASS</td>
+</tr>
+<tr>
+<td>rational method peak flow</td>
+<td>runoff_coefficient=0.9, rainfall_intensity_mm_hr=60, catchment_area_m2=1000</td>
+<td>0.9<em>60</em>1000/3600</td>
+<td>15 L/s · PASS</td>
+</tr>
+<tr>
+<td>q heat</td>
+<td>mass_flow_kg_s=0.5, specific_heat_kj_kgc=4.186, delta_t_c=45</td>
+<td>0.5<em>4.186</em>45</td>
+<td>94.185 kW · PASS</td>
+</tr>
+<tr>
+<td>heater capacity</td>
+<td>mass_flow_kg_s=0.5, cold_water_temp_c=15, hot_water_temp_c=60</td>
+<td>0.5<em>4.186</em>(60-15)</td>
+<td>94.185 kW · PASS</td>
+</tr>
+<tr>
+<td>size domestic water tank</td>
+<td>avg_daily_demand_lps=2, storage_duration_hr=4, freeboard_pct=10</td>
+<td>2<em>4</em>3.6*1.10</td>
+<td>31.68 m3 · PASS</td>
+</tr>
+<tr>
+<td>select pump duty</td>
+<td>design_flow_lps=5, static_head_m=10, friction_loss_m=2, fitting_loss_m=1, equipment_loss_m=3, required_residual_head_m=4, efficiency=0.8</td>
+<td>5 L/s at total head20 m, eta0.8</td>
+<td>1.2258 kW · PASS</td>
+</tr>
+<tr>
+<td>hot water demand</td>
+<td>fixtures=[{'fixture_name': 'Candidate fixture', 'quantity': 40}], demand_factor=0.25, storage_capacity_factor=0.6</td>
+<td>40<em>10</em>0.25; fixture GPH is fictional</td>
+<td>100 GPH · PASS</td>
+</tr>
+<tr>
+<td>size hot water storage tank from demand</td>
+<td></td>
+<td>100 GPH * 0.6 * 3.78541 L/USgal; output rounded0.1L</td>
+<td>227.1 L · PASS</td>
+</tr>
+<tr>
+<td>check hot water temperature</td>
+<td>check_type=scald_protection_patient_areas, selected_temp_c=44</td>
+<td>44&gt;stipulated43 yields FAIL, not a verified IPC limit</td>
+<td>44 C · PASS</td>
+</tr>
+<tr>
+<td>check velocity limit</td>
+<td>project_id=1, code_id=REFERENCE, pipe_id=P, flow_lps=1, internal_diameter_mm=50</td>
+<td>V&lt;stipulated2; no authenticated code limit</td>
+<td>0.5093 m/s · PASS</td>
+</tr>
+<tr>
+<td>total fixture units</td>
+<td>code_id=REFERENCE, fixtures=[{'fixture_name': 'Candidate fixture', 'quantity': 3}]</td>
+<td>3*stipulated2; no fixture FU authentication</td>
+<td>6 WSFU · PASS</td>
+</tr>
+<tr>
+<td>size pipe from demand</td>
+<td>code_id=REFERENCE, total_wsfu=5</td>
+<td>Interpolate0..10 WSFU=&gt;0..60 L/min:5=&gt;30L/min; sqrt(4<em>0.0005/(pi</em>2))*1000</td>
+<td>17.84 mm · PASS</td>
+</tr>
+<tr>
+<td>size drainage pipe</td>
+<td>code_id=REFERENCE, total_dfu=10, context=horizontal_branch</td>
+<td>50 capacity6 insufficient;75 capacity24 first adequate</td>
+<td>75 mm · PASS</td>
+</tr>
+<tr>
+<td>check min slope</td>
+<td>code_id=REFERENCE, pipe_size_mm=75, selected_slope_pct=0.5</td>
+<td>0.5&lt;stipulated1 soFAIL</td>
+<td>0.5 % · PASS</td>
+</tr>
+<tr>
+<td>check drainage velocity</td>
+<td>flow_lps=1, internal_diameter_mm=50, min_self_cleansing_m_s=0.6, max_velocity_m_s=3, criteria_reference=AUTHOR-BASIS-1</td>
+<td>Full-bore velocity only; below stipulated0.6 remainsWARNING</td>
+<td>0.5093 m/s · PASS</td>
+</tr>
+<tr>
+<td>size vent pipe</td>
+<td>code_id=REFERENCE, total_dfu=10</td>
+<td>40 covers4;50 covers20, first adequate</td>
+<td>50 mm · PASS</td>
+</tr>
+<tr>
+<td>size vent pipe multidim</td>
+<td>code_id=REFERENCE, stack_size_in=4, total_fu=10, developed_length_ft=80</td>
+<td>4in stack/20FU/100ft row with2in vent covers10FU,80ft</td>
+<td>2 in · PASS</td>
+</tr>
+<tr>
+<td>check trap arm</td>
+<td>code_id=REFERENCE, nominal_mm=38.1, developed_length_m=1</td>
+<td>3ft*0.3048=0.9144m&lt;1=&gt;FAIL</td>
+<td>1 m · PASS</td>
+</tr>
+<tr>
+<td>check vent arrangement</td>
+<td>code_id=REFERENCE, vent={'id': 'V', 'arrangement': 'wet'}, dfu_load=10</td>
+<td>Wet arrangement explicitly NOT_EVALUATED</td>
+<td>NOT_EVALUATED - · PASS</td>
+</tr>
+<tr>
+<td>design rainfall intensity</td>
+<td>code_id=REFERENCE, return_period_yr=10, duration_label=15 min</td>
+<td>100mm*.15/.25h =60; fictional climate data</td>
+<td>60 mm/hr · PASS</td>
+</tr>
+<tr>
+<td>size roof drain</td>
+<td>code_id=REFERENCE, roof_area_m2=300, rainfall_intensity_mm_hr=60</td>
+<td>Use75mm/hr column;50mm covers100m2 insufficient,100mm covers600m2</td>
+<td>100 mm · PASS</td>
+</tr>
+<tr>
+<td>size storm drain pipe</td>
+<td>code_id=REFERENCE, design_flow_lps=5</td>
+<td>5*60=300L/min;50mm capacity100 insufficient,100mm1000 adequate</td>
+<td>100 mm · PASS</td>
+</tr>
+</tbody>
+</table>
+<h3 id="original-workbook-library">Original workbook library</h3>
+<p>The repository records 48 packages and 103 forms from a previous reproduction check. This index identifies the exercise each supports. Reproduction of these original forms requires their source workbooks or converted packages. The leisure and fuel scenarios belong to alternative briefs.</p>
+<table>
+<thead>
+<tr>
+<th>Workbook</th>
+<th>Worksheets</th>
+<th>Engineering decision</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lazy River Sizing</td>
+<td>Lazy River Sizing</td>
+<td>Leisure annex only. Use channel section and circulation duty to check flow generation.</td>
+</tr>
+<tr>
+<td>Gray Water Tank Sizing</td>
+<td>No. Of Person Guide, Practical Plumbing Guide, ASPE, EGY.CODE (301-1), Qatar-Kahramaa</td>
+<td>Study segregated reuse inflows, treatment throughput and non-potable draw before choosing storage.</td>
+</tr>
+<tr>
+<td>Water Meter Sizing For Qatar</td>
+<td>WM Sizing</td>
+<td>Compare demand and allowed loss against the relevant utility meter data in a Qatar scenario.</td>
+</tr>
+<tr>
+<td>Instantaneous Water Heater Sizing</td>
+<td>Instantaneous WH</td>
+<td>Use coincident fixture flow and design temperature rise to size instantaneous heating duty.</td>
+</tr>
+<tr>
+<td>Storm Tank Sizing</td>
+<td>Method-1, Method-2</td>
+<td>Compare event inflow with permitted discharge to estimate required detention.</td>
+</tr>
+<tr>
+<td>Natural Gas Pipe Sizing</td>
+<td>NG Pipe Sizing</td>
+<td>For an optional gas-fired plant, check appliance load, route length and allowable pressure drop.</td>
+</tr>
+<tr>
+<td>Storm Drainage - Tie In</td>
+<td>Storm Tie In</td>
+<td>Compare external storm connection level and capacity with roof/site discharge.</td>
+</tr>
+<tr>
+<td>Septic Tank Sizing</td>
+<td>Septic Tank Sizing</td>
+<td>Study an off-sewer alternative using occupancy, retention and desludging assumptions.</td>
+</tr>
+<tr>
+<td>Storm Catch Basin Sizing</td>
+<td>Catch Basin</td>
+<td>Check paved catchment inflow, inlet capacity and sump geometry.</td>
+</tr>
+<tr>
+<td>Lake Sizing</td>
+<td>Overflow Lake Sizing, Skimmer Lake Sizing</td>
+<td>Landscape alternative. Balance inflow, losses and operating water volume.</td>
+</tr>
+<tr>
+<td>Medical Gas Flow Rate</td>
+<td>O2 Flow, N2O Flow, N2O-O2 Mix. Flow, MA4 Flow, SA7 Flow, MV Flow, AGSS Flow</td>
+<td>Define terminal counts and departmental diversity independently for each clinical gas.</td>
+</tr>
+<tr>
+<td>Gravity Grease Interceptor Sizing</td>
+<td>Method-1, Method-2</td>
+<td>Use kitchen discharge and retention basis to assess a gravity separator.</td>
+</tr>
+<tr>
+<td>Individual Storage Water Heater Sizing</td>
+<td>Individual Storage WH</td>
+<td>Assess point-of-use peak draw against tank volume and recovery.</td>
+</tr>
+<tr>
+<td>Non Potable Water Tank Sizing</td>
+<td>No. Of Person Guide, Practical Plumbing Guide, ASPE, EGY.CODE (301-1), Qatar-Kahramaa</td>
+<td>Balance reuse, irrigation and other separate non-potable demands with available storage.</td>
+</tr>
+<tr>
+<td>Storm Roof Gutter Sizing</td>
+<td>Roof Gutter</td>
+<td>Use tributary area, rainfall and gutter grade to check individual roof collection runs.</td>
+</tr>
+<tr>
+<td>Soakaway Sizing</td>
+<td>Soakaway Sizing</td>
+<td>Test infiltration capacity and drawdown using measured site permeability.</td>
+</tr>
+<tr>
+<td>Lint Interceptor Sizing</td>
+<td>Method-1, Method-2</td>
+<td>Use laundry equipment and discharge rates to assess lint capture provision.</td>
+</tr>
+<tr>
+<td>Storm Drainage Pipe Sizing</td>
+<td>Storm Pipe Sizing</td>
+<td>Compare downpipe and collector capacities for assigned area, flow and slope.</td>
+</tr>
+<tr>
+<td>Jacuzzi Sizing</td>
+<td>Jacuzzi Sizing</td>
+<td>Hydrotherapy annex exercise. Check pool volume, turnover duty and plant allowance.</td>
+</tr>
+<tr>
+<td>Hydromechanical Grease Interceptor Sizing</td>
+<td>Method-1, Method-2, Method-3</td>
+<td>Match kitchen peak discharge to rated interceptor flow and storage.</td>
+</tr>
+<tr>
+<td>Sand Interceptor Sizing</td>
+<td>Sand Interceptor</td>
+<td>Check sediment-bearing drainage load and solids retention.</td>
+</tr>
+<tr>
+<td>Sanitary Drainage - Tie In</td>
+<td>Method-01, Method-02, Method-03</td>
+<td>Coordinate building invert, grade and receiving sewer level before finalising the outlet.</td>
+</tr>
+<tr>
+<td>Sump Pit Sizing</td>
+<td>Sump Pit Sizing</td>
+<td>Balance pit volume with pump cycling and incoming basement flow.</td>
+</tr>
+<tr>
+<td>Medical Gas Source Sizing</td>
+<td>O2 Source, N2O Source, N2O-O2 Mix. Source, MA Source, SA Source, MA-SA Combined Source, MV Source, AGSS Source</td>
+<td>Check peak demand, standby capacity and autonomy for each service separately.</td>
+</tr>
+<tr>
+<td>Thermal Expansion Tank Sizing</td>
+<td>Expansion Tank Sizing</td>
+<td>Use heated volume, temperatures and pressure acceptance to check vessel size.</td>
+</tr>
+<tr>
+<td>Sanitary Drainage Pipe Sizing</td>
+<td>DR Pipe Sizing</td>
+<td>Map DFU load to branch or stack sizing and review slope and arrangement.</td>
+</tr>
+<tr>
+<td>Hot Water Circulation Pump</td>
+<td>HW Circulation Pump Sizing-2</td>
+<td>Use distribution heat loss and design temperature drop for return flow; check governing loop head.</td>
+</tr>
+<tr>
+<td>Swimming Pool Sizing</td>
+<td>Overflow Pool Sizing, Skimmer Pool Sizing</td>
+<td>Therapy-pool alternative. Use turnover and treatment duty to assess circulation.</td>
+</tr>
+<tr>
+<td>Condensate Drain Pipe Sizing</td>
+<td>CDP Sizing</td>
+<td>Review HVAC condensate production and gravity drain route.</td>
+</tr>
+<tr>
+<td>Water Supply Filter</td>
+<td>Filter Sizing</td>
+<td>Check plant flow, clean/dirty pressure loss and maintenance bypass arrangement.</td>
+</tr>
+<tr>
+<td>Oil Interceptor Sizing</td>
+<td>Method-1, Method-2, Method-3, Method-4</td>
+<td>Assess service-yard drainage, oil retention and manufacturer capacity.</td>
+</tr>
+<tr>
+<td>Central Water Heater Sizing - ASHRAE Method</td>
+<td>Central Electric WH, Central Gas WH, Central WH With Boiler, Central Solar WH</td>
+<td>Run the explicit occupancy/demand-factor method and compare storage and recovery with the design draw profile.</td>
+</tr>
+<tr>
+<td>Petrol Station Sizing</td>
+<td>Main Data, Fuel Type-1, Fuel Type-2, Fuel Type-3, Fuel Type-4, Fuel Type-5, Pipe Sizing</td>
+<td>Separate off-site service-station exercise. Fueling operations need their own demand and drainage basis.</td>
+</tr>
+<tr>
+<td>Neutralization Tank Sizing</td>
+<td>NT Sizing</td>
+<td>Identify incompatible laboratory discharges and assess treatment and residence time.</td>
+</tr>
+<tr>
+<td>Central Water Heater Sizing - Dr. Steel Method</td>
+<td>Central Electric WH, Central Gas WH, Central WH With Boiler, Central Solar WH</td>
+<td>Use a separate empirical heater-sizing method as a sensitivity study and record its basis.</td>
+</tr>
+<tr>
+<td>Fountain Sizing</td>
+<td>Fountain Sizing</td>
+<td>Landscape alternative. Use nozzle requirements and recirculating head for the pump duty.</td>
+</tr>
+<tr>
+<td>Boiler Hot Water Circulation Pump</td>
+<td>Boier HWCP Sizing</td>
+<td>Use the boiler-loop thermal duty and temperature differential before calculating loop head.</td>
+</tr>
+<tr>
+<td>Water Supply Booster Pump</td>
+<td>Calculations</td>
+<td>Compare governing terminal demand and elevation with distribution losses and suction conditions.</td>
+</tr>
+<tr>
+<td>LPG Tank Sizing</td>
+<td>LPG Tank Sizing</td>
+<td>Optional fuel scenario. Compare plant demand, usable inventory and delivery interval.</td>
+</tr>
+<tr>
+<td>Medical Gas Terminal Units</td>
+<td>Terminal Units</td>
+<td>Build the room-by-room terminal schedule before deriving load and diversity.</td>
+</tr>
+<tr>
+<td>Central EWH Mixed Use</td>
+<td>Central Electric WH</td>
+<td>Keep functional areas and their peak periods explicit when combining central-heater loads.</td>
+</tr>
+<tr>
+<td>LPG Pipe Sizing</td>
+<td>LPG</td>
+<td>Check the separate fuel distribution scenario with its fuel state, duty and pressure limits.</td>
+</tr>
+<tr>
+<td>Medical Gas Pipe Sizing</td>
+<td>O2, N2O, N2O-O2 Mix, MA, He-O2, SA7, SA11, MV, AGSS</td>
+<td>Select the service, reference flow and path, then check velocity and pressure drop to the outlet.</td>
+</tr>
+<tr>
+<td>Waterslide Sizing</td>
+<td>Waterslide Sizing</td>
+<td>Leisure annex only. Review attraction discharge and circulation requirements.</td>
+</tr>
+<tr>
+<td>Water Supply Softener Sizing</td>
+<td>Softener Sizing</td>
+<td>Use measured hardness, treated demand and regeneration interval to select treatment capacity.</td>
+</tr>
+<tr>
+<td>Drinking Chilled Water Sizing</td>
+<td>Drinking CHW Sizing, Drinking CHW Pipe Sizing</td>
+<td>Use drinking-water draw and temperature reduction to assess chiller duty and storage.</td>
+</tr>
+<tr>
+<td>Water Supply Pipes Sizing</td>
+<td>Calculations</td>
+<td>Translate fixture loading to demand, then compare actual bore, velocity and pressure budget.</td>
+</tr>
+<tr>
+<td>Fuel Equipment Sizing</td>
+<td>Fuel Equipment Sizing, Pipe Sizing</td>
+<td>Use generator or boiler consumption and refill arrangements to check transfer and storage duties.</td>
+</tr>
+</tbody>
+</table>
+</main><script src="tour-assets.js"></script>
+</html>
