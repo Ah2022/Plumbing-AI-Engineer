@@ -10,7 +10,7 @@ The engine runs locally in a browser. You can start with a fixture list or a sma
 
 [Start here — open the illustrated HTML tour](https://raw.githack.com/Ah2022/Plumbing-AI-Engineer/main/docs/riverside/START-HERE.html)
 
-Follow the fictional Riverside Clinical Pavilion from fixture demand and pressure checks through drainage, equipment selection, BIM coordination and review. The tour includes screen captures, saved calculation records and a chaptered video.
+Follow the Demo Project Riverside Clinical Pavilion from fixture demand and pressure checks through drainage, equipment selection, BIM coordination and review. The tour includes screen captures, saved calculation records and a chaptered video.
 
 **Can direct supply reach the upper ward?** In this fictional hospital, the upper ward sits 25 m above the inlet and needs 12 m of pressure head at its fixtures. The direct supply provides 30 m. Elevation alone leaves only 5 m, even before the water loses pressure through pipes and fittings. A larger pipe alone cannot solve this case.
 
