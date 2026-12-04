@@ -1,2 +1,5 @@
 # Frozen reference checksums must remain identical on Windows and Linux.
 validation/phase1a/** text eol=lf
+
+# Preserve the exact bytes of public benchmark inputs and checksum-bound evidence.
+validation/public_benchmarks/** -text
